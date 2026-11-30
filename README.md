@@ -52,3 +52,23 @@ js/app.js         Logique du jeu
 ```
 
 Aucune donnée ne quitte votre machine.
+
+## 📱 Version Android (APK)
+
+Un APK est fourni : [`android/data-center-master.apk`](android/data-center-master.apk) (~33 Ko).
+
+Il embarque entièrement l'application (WebView, 100 % hors ligne, aucune permission demandée).
+
+### Installation sur un téléphone Android
+
+1. Télécharge l'APK depuis le dépôt (bouton **Download** sur le fichier, ou `git clone`)
+2. Transfère-le sur ton téléphone si besoin
+3. Ouvre le fichier : Android demandera d'autoriser l'installation depuis cette source
+   (l'APK est signé avec une clé de débogage — c'est un avertissement normal)
+4. L'application « Data Center Master » apparaît avec tes autres applis
+
+### Rebuild (optionnel)
+
+Les sources Android sont dans `android/app/src/main/` (manifeste + `MainActivity.java` : WebView
+chargeant `assets/index.html`). Pour reconstruire l'APK il faut le JDK 17 et les Android build-tools :
+aapt2 link → javac → d8 → zip → zipalign → apksigner.
