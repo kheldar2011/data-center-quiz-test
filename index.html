@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Center Master — Quiz de formation</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ ACCUEIL ============ -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <div class="hero-badge">FORMATION · MISE EN PLACE D'UN DATA CENTER EN EUROPE</div>
+        <h1>Data Center <span class="grad">Master</span></h1>
+        <p class="subtitle">Jeu d'apprentissage — Alimentation, refroidissement, équipements IT, acteurs PMO et ère de l'IA.
+        Basé sur le support de formation de 44 slides (octobre 2026).</p>
+        <div id="home-stats" class="home-stats"></div>
+      </header>
+
+      <h2 class="section-title">Choisis ton mode de jeu</h2>
+      <div class="modes">
+        <button class="mode-card" data-mode="part1">
+          <span class="mode-num">01</span>
+          <span class="mode-name">Enjeux &amp; équipements</span>
+          <span class="mode-desc">Les 3 circuits : alimentation, refroidissement, IT. Tiers, PUE, WUE.</span>
+          <span class="mode-meta" id="count-part1"></span>
+        </button>
+        <button class="mode-card" data-mode="part2">
+          <span class="mode-num">02</span>
+          <span class="mode-name">Acteurs &amp; PMO</span>
+          <span class="mode-desc">Écosystème, constructeurs, modèle OSI, gouvernance et jalons.</span>
+          <span class="mode-meta" id="count-part2"></span>
+        </button>
+        <button class="mode-card" data-mode="part3">
+          <span class="mode-num">03</span>
+          <span class="mode-name">L'ère de l'IA</span>
+          <span class="mode-desc">Densité, GB200 NVL72, 800 VDC, liquide, feuille de route NVIDIA.</span>
+          <span class="mode-meta" id="count-part3"></span>
+        </button>
+        <button class="mode-card" data-mode="marathon">
+          <span class="mode-num">🏁</span>
+          <span class="mode-name">Marathon (10 questions)</span>
+          <span class="mode-desc">Toutes parties mélangées, série de 10 questions au hasard.</span>
+          <span class="mode-meta">Mix · chronométré léger</span>
+        </button>
+        <button class="mode-card" data-mode="vf">
+          <span class="mode-num">✔✘</span>
+          <span class="mode-name">Vrai ou Faux</span>
+          <span class="mode-desc">Débusquer les idées fausses, affirmation par affirmation.</span>
+          <span class="mode-meta" id="count-vf"></span>
+        </button>
+        <button class="mode-card" data-mode="acronymes">
+          <span class="mode-num">ABC</span>
+          <span class="mode-name">Défi acronymes</span>
+          <span class="mode-desc">Retrouver la signification des sigles du glossaire.</span>
+          <span class="mode-meta" id="count-aco"></span>
+        </button>
+        <button class="mode-card" data-mode="flashcards">
+          <span class="mode-num">🃏</span>
+          <span class="mode-name">Flashcards</span>
+          <span class="mode-desc">Mode révision : retourner les cartes clés du support.</span>
+          <span class="mode-meta" id="count-fc"></span>
+        </button>
+        <button class="mode-card" data-mode="glossaire">
+          <span class="mode-num">📖</span>
+          <span class="mode-name">Glossaire</span>
+          <span class="mode-desc">Consulter et rechercher tous les acronymes du support.</span>
+          <span class="mode-meta" id="count-gl"></span>
+        </button>
+      </div>
+
+      <footer class="credits">
+        Contenu pédagogique issu du support « Data Centers : des enjeux à l'ère de l'IA — Formation PMO · Octobre 2026 ».
+        Application locale — aucune donnée n'est envoyée sur Internet.
+      </footer>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost" id="btn-quit">← Accueil</button>
+        <div class="quiz-title" id="quiz-title"></div>
+        <div class="quiz-score">Score <strong id="quiz-score">0</strong></div>
+      </div>
+      <div class="progress"><div id="quiz-progress"></div></div>
+      <div class="quiz-meta">
+        <span id="quiz-counter"></span>
+        <span id="quiz-streak" class="streak"></span>
+      </div>
+
+      <div class="question-card">
+        <div class="question-text" id="quiz-question"></div>
+        <div class="choices" id="quiz-choices"></div>
+        <div class="feedback hidden" id="quiz-feedback">
+          <div class="feedback-head" id="feedback-head"></div>
+          <div class="feedback-explain" id="feedback-explain"></div>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary hidden" id="btn-next">Question suivante →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSULTATS ============ -->
+    <section id="screen-results" class="screen">
+      <div class="results-card">
+        <div class="results-emoji" id="res-emoji"></div>
+        <h2 id="res-title"></h2>
+        <div class="results-score" id="res-score"></div>
+        <div class="results-bar"><div id="res-bar-fill"></div></div>
+        <p class="results-grade" id="res-grade"></p>
+        <div class="results-review" id="res-review"></div>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-replay">Rejouer</button>
+          <button class="btn" id="btn-home">Accueil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLASHCARDS ============ -->
+    <section id="screen-flashcards" class="screen">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost" id="btn-fc-quit">← Accueil</button>
+        <div class="quiz-title">Flashcards — révision</div>
+        <button class="btn btn-ghost" id="btn-fc-shuffle">Mélanger</button>
+      </div>
+      <div class="flash-wrap">
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="fc-inner">
+            <div class="fc-front" id="fc-front"></div>
+            <div class="fc-back" id="fc-back"></div>
+          </div>
+        </div>
+        <p class="fc-hint">Cliquez sur la carte pour la retourner · compteur <span id="fc-counter"></span></p>
+        <div class="fc-nav">
+          <button class="btn" id="fc-prev">← Précédente</button>
+          <button class="btn btn-primary" id="fc-next">Suivante →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GLOSSAIRE ============ -->
+    <section id="screen-glossaire" class="screen">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost" id="btn-gl-quit">← Accueil</button>
+        <div class="quiz-title">Glossaire des acronymes</div>
+        <div></div>
+      </div>
+      <input type="search" id="gl-search" class="gl-search" placeholder="Rechercher un acronyme ou un mot-clé…" />
+      <div class="gl-grid" id="gl-list"></div>
+    </section>
+
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
